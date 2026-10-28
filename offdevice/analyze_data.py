@@ -480,7 +480,7 @@ def draw_realtime_results(dataframe_path):
 
     fig, ax = plt.subplots(figsize=(12, 4))
 
-    ax.step(time, expected, where="post", linewidth=2, label="Expected gesture", color="tab:blue")
+    ax.step(time, expected, where="post", linewidth=2, label="Observed gesture", color="tab:blue")
     ax.step(time, detected, where="post", linewidth=2, linestyle="--", label="Detected gesture", color="tab:red")
 
     dt = pd.Series(time).diff().median()
