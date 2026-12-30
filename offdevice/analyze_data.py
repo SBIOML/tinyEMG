@@ -403,15 +403,10 @@ def mean_hypothesis_test(dataset,
     fine_tuned,
     ondevice,
 ):
-    baseline_accuracy_maj = np.array([])
     _, quantized_accuracy_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, compression_method, bit, fine_tuned, ondevice)
-    for i in range(8):
-        _, ba_acc_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, "baseline", i+1, fine_tuned, ondevice)
-        baseline_accuracy_maj = np.append(baseline_accuracy_maj, ba_acc_maj)
+    _, baseline_accuracy_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, "baseline", bit, fine_tuned, ondevice)
     
-    baseline_accuracy_maj = baseline_accuracy_maj.flatten()
-
-    u_stat, p_value = stats.mannwhitneyu(quantized_accuracy_maj, baseline_accuracy_maj, alternative="greater")
+    u_stat, p_value = stats.wilcoxon(quantized_accuracy_maj, baseline_accuracy_maj, alternative="greater")
     print("p-value:", p_value)
 
 def draw_box_plot(dataset, 
