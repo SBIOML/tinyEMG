@@ -404,8 +404,14 @@ def mean_hypothesis_test(dataset,
     ondevice,
 ):
     _, quantized_accuracy_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, compression_method, bit, fine_tuned, ondevice)
-    _, baseline_accuracy_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, "baseline", bit, fine_tuned, ondevice)
-    
+    for i in range(8):
+        _, ba_acc_maj = evaluate_accuracy(dataset, result_path, model_name, subjects, sessions, "baseline", i+1, fine_tuned, ondevice)
+        if i == 0:
+            baseline_accuracy_maj = ba_acc_maj
+        else:
+            baseline_accuracy_maj += ba_acc_maj    
+    baseline_accuracy_maj = baseline_accuracy_maj/8
+
     u_stat, p_value = stats.wilcoxon(quantized_accuracy_maj, baseline_accuracy_maj, alternative="greater")
     print("p-value:", p_value)
 
